@@ -1,0 +1,352 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #f7f8fc;
+  --foreground: #172033;
+  --muted: #697386;
+  --line: #e6e9f0;
+  --indigo: #5b5bd6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+button, 
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #dddffd;
+  color: #30308c;
+}
+
+.jarvis-grid {
+  background-image:
+    linear-gradient(rgba(91, 91, 214, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 91, 214, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.aurora {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(129, 140, 248, 0.17), transparent 35%),
+    radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.14), transparent 32%),
+    radial-gradient(circle at 55% 85%, rgba(192, 132, 252, 0.12), transparent 38%);
+  animation: aurora-shift 16s ease-in-out infinite alternate;
+}
+
+.jarvis-orb {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95), transparent 24%),
+    conic-gradient(
+      from 30deg,
+      #c7d2fe,
+      #67e8f9,
+      #a5b4fc,
+      #e9d5ff,
+      #67e8f9,
+      #c7d2fe
+    );
+  box-shadow:
+    inset 0 0 30px rgba(255, 255, 255, 0.8),
+    0 12px 45px rgba(99, 102, 241, 0.2);
+  animation: orb-breathe 4s ease-in-out infinite;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 16px 50px rgba(36, 42, 74, 0.08);
+  backdrop-filter: blur(24px);
+}
+
+.soft-shadow {
+  box-shadow:
+    0 1px 2px rgba(23, 32, 51, 0.03),
+    0 10px 35px rgba(36, 42, 74, 0.055);
+}
+
+.message-enter {
+  animation: message-enter 0.35s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.panel-enter {
+  animation: panel-enter 0.25s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.modal-enter {
+  animation: modal-enter 0.28s cubic-bezier(0.18, 0.8, 0.25, 1) both;
+}
+
+.thinking-dot {
+  animation: thinking-dot 1.2s ease-in-out infinite;
+}
+
+.thinking-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.thinking-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.progress-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(99, 102, 241, 0.18) 0%,
+    rgba(34, 211, 238, 0.5) 50%,
+    rgba(99, 102, 241, 0.18) 100%
+  );
+  background-size: 200% 100%;
+  animation: progress-shimmer 1.8s linear infinite;
+}
+
+.animate-spin-slow {
+  animation: spin 12s linear infinite;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd2df transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #cbd2df;
+  border-radius: 999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.markdown {
+  font-size: 0.94rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown p,
+.markdown ul,
+.markdown ol,
+.markdown blockquote,
+.markdown pre,
+.markdown table {
+  margin: 0.8em 0;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  margin: 1.25em 0 0.55em;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.markdown h1 {
+  font-size: 1.45em;
+}
+
+.markdown h2 {
+  font-size: 1.25em;
+}
+
+.markdown h3 {
+  font-size: 1.08em;
+}
+
+.markdown ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.markdown ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.markdown li {
+  margin: 0.25em 0;
+}
+
+.markdown a {
+  color: #5147cd;
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.markdown blockquote {
+  border-left: 3px solid #c7d2fe;
+  padding-left: 1rem;
+  color: #596579;
+}
+
+.markdown code {
+  border-radius: 0.38rem;
+  background: #eef0f7;
+  padding: 0.13rem 0.35rem;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.85em;
+}
+
+.markdown pre {
+  overflow: hidden;
+  border: 1px solid #e3e7ef;
+  border-radius: 0.85rem;
+  background: #f8f9fc;
+}
+
+.markdown pre code {
+  display: block;
+  overflow-x: auto;
+  background: transparent;
+  padding: 1rem;
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.markdown table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.markdown th,
+.markdown td {
+  border: 1px solid #e2e6ee;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+}
+
+.markdown th {
+  background: #f3f4f8;
+}
+
+.diagram-canvas {
+  touch-action: none;
+  user-select: none;
+}
+
+@keyframes aurora-shift {
+  from {
+    transform: translate3d(-1%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1%, 1%, 0) scale(1.04);
+  }
+}
+
+@keyframes orb-breathe {
+  0%,
+  100% {
+    transform: scale(0.96) rotate(0deg);
+    filter: saturate(0.95);
+  }
+  50% {
+    transform: scale(1.035) rotate(8deg);
+    filter: saturate(1.15);
+  }
+}
+
+@keyframes message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes thinking-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes progress-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora,
+  .jarvis-orb,
+  .animate-spin-slow,
+  .message-enter,
+  .panel-enter,
+  .modal-enter,
+  .thinking-dot,
+  .progress-shimmer {
+    animation: none;
+  }
+}
